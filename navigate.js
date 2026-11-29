@@ -29,6 +29,7 @@ let settings = {
   style: "classic",
   color: "#00A8FF",
   scrollThreshold: 10,
+  blockInputs: true, // no gestures on touches starting in text fields
 
   // NEW: overlay sizing options
   overlay: {
@@ -420,7 +421,8 @@ function fadeOutIcons() {
 // Gesture Handlers
 //---------------------------------------------------------------------//
 function onTouchStart(e) {
-  if (!settings.enabled || isExcluded() || isInput(e.target)) {
+  const blockedInput = settings.blockInputs && isInput(e.target);
+  if (!settings.enabled || isExcluded() || blockedInput) {
     // Ignore the whole touch. Otherwise touchmove/touchend would evaluate it
     // against the stale dragStart/edgeStart of the previous touch.
     cancelledGesture = true;

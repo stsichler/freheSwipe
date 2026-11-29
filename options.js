@@ -39,6 +39,7 @@ function initializeElements() {
     forward: document.getElementById("forward"),
     reload: document.getElementById("reload"),
     up: document.getElementById("up"),
+    blockInputs: document.getElementById("block-inputs"),
     hRange: document.getElementById("horizontal"),
     vRange: document.getElementById("vertical"),
     colorInp: document.getElementById("accent-color"),
@@ -72,6 +73,7 @@ async function restore() {
 
   const defaults = {
     enabled: true,
+    blockInputs: true,
     gestures: { back: true, forward: true, reload: true, up: true },
     sensitivity: { horizontal: 0.296, vertical: 0.296 },
     siteRules: {},
@@ -93,6 +95,7 @@ async function restore() {
   els.forward.checked = cfg.gestures.forward;
   els.reload.checked = cfg.gestures.reload;
   els.up.checked = cfg.gestures.up;
+  els.blockInputs.checked = cfg.blockInputs;
 
   const hThreshold = cfg.sensitivity.horizontal;
   const vThreshold = cfg.sensitivity.vertical;
@@ -493,6 +496,7 @@ async function save() {
   cfg.gestures.forward = els.forward.checked;
   cfg.gestures.reload = els.reload.checked;
   cfg.gestures.up = els.up.checked;
+  cfg.blockInputs = els.blockInputs.checked;
 
   // The slider value (1-100)
   const hSliderVal = els.hRange.value;
@@ -572,7 +576,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await restore();
 
   // Bind control events after elements are initialized
-  [els.enabled, els.back, els.forward, els.reload, els.up].forEach((el) =>
+  [els.enabled, els.back, els.forward, els.reload, els.up, els.blockInputs].forEach((el) =>
     el.addEventListener("change", async () => {
       await save();
       notifyAllTabs();
